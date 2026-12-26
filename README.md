@@ -21,23 +21,23 @@ The notebook includes saved outputs. The three experiments show plain tables or 
 
 ## How to read the metrics
 
-Start with **Hit@5** to see whether the model received any useful evidence. Use **MRR@20** to tell apart methods with the same hit rate. For questions that need several facts, check **complete evidence**.
+Start with **hit rate at 5 (Hit@5)** to see whether the model received any useful evidence. Use **mean reciprocal rank at 20 (MRR@20)** to tell apart methods with the same hit rate. For questions that need several facts, check **complete evidence**.
 
 | Metric | What it measures | How to read it | Better |
 |---|---|---|---|
 | [Cosine distance](results/rankings.csv) | How closely the question and passage embeddings align | Zero means the vectors point in the same direction. A close match can still miss the answer. | Lower means more similar |
 | [Evidence rank](results/rankings.csv) | Position of the first accepted passage | For q28, reranking moved the passage from 2nd to 16th, outside the top five. | Lower |
-| [Hits and Hit@5](results/metrics.csv) | Count and share of questions with at least one accepted passage in the top five | Reranking scored 27 hits out of 30, or 90%. | Higher |
-| [MRR@20](results/metrics.csv) | Mean reciprocal rank of the first accepted passage | Rank 1 earns 1, rank 2 earns 0.5, and a miss in the top 20 earns 0. Average across questions. | Higher |
+| [Hit count and hit rate at 5 (Hits and Hit@5)](results/metrics.csv) | Count and share of questions with at least one accepted passage in the top five | Reranking scored 27 hits out of 30, or 90%. | Higher |
+| [Mean reciprocal rank at 20 (MRR@20)](results/metrics.csv) | Mean reciprocal rank of the first accepted passage | Rank 1 earns 1, rank 2 earns 0.5, and a miss in the top 20 earns 0. Average across questions. | Higher |
 | [Complete evidence](results/challenge_hits.csv) | Questions with every required fact in the top five | Semantic search found all facts for 9 of 10 answerable challenges. For q39, the second fact ranked sixth. | Higher |
 | [Wins / ties / losses](results/metrics.csv) | Changes in evidence rank compared with semantic search | Multi-query improved 1 question, tied on 25 and lost ground on 4. | More wins, fewer losses |
-| [Median latency](results/latency.csv) | Typical search time | Half of semantic searches took 8 ms or less. | Lower |
-| [P90 latency](results/latency.csv) | Search time at the 90th percentile | About 90% of semantic searches finished within 9.2 ms. | Lower |
+| [Median latency (50th percentile)](results/latency.csv) | Typical search time | Half of semantic searches took 8 milliseconds or less. | Lower |
+| [90th percentile latency (P90)](results/latency.csv) | Search time at the 90th percentile | About 90% of semantic searches finished within 9.2 milliseconds. | Lower |
 | [Index build time](results/build.csv) | Time to prepare and store the passages and read back their vectors | The original index took 9.5 seconds. With generated labels it took 95.4 seconds. | Lower |
 
 Search times cover 30 requests per method after warm-up on one Mac. They exclude model loading and use cached drafts and rewrites. Each index was built once. See the [experiment design](docs/plan.md) for details.
 
-**Where UMAP helps.** Use the map to spot which passages enter or leave the top five. Check their ranks and read the text to confirm what changed. Distance on the 2D map can be misleading.
+**Uniform Manifold Approximation and Projection (UMAP)** turns passage embeddings into a two-dimensional map. Use it to spot which passages enter or leave the top five. Check their ranks and read the text to confirm what changed. Distance on the map can be misleading.
 
 ## Run locally
 
