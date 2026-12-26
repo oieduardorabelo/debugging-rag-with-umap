@@ -52,6 +52,8 @@ UMAP stands for *Uniform Manifold Approximation and Projection*. It turns each e
 
 We fit UMAP once on the 607 original passages. We then projected the question onto that same map. Each search method gets to highlight its five picks. Keeping the map fixed lets us compare them.
 
+[Try the interactive map](https://oieduardorabelo.github.io/debugging-rag-with-umap/#map). Choose **q28**, then switch from **Multi-query** to **Reranked**.
+
 The blue dots show the top five. The green ring marks the evidence. The orange marker shows the question.
 
 ![UMAP of the original report. Four blue results cluster near the orange question. A fifth sits farther left. The green ring marks the depreciation passage.](https://raw.githubusercontent.com/oieduardorabelo/debugging-rag-with-umap/main/docs/article/png/map.png)
