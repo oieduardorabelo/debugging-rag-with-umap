@@ -10,6 +10,7 @@ dependencies = [
     "langchain-core",
     "langchain-huggingface",
     "langchain-text-splitters",
+    "matplotlib>=3.11.2",
     "numpy",
     "pandas",
     "plotly",

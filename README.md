@@ -8,6 +8,8 @@ Follow that paragraph through six retrieval techniques. Use UMAP to see which pa
 
 To try the interactive map without running Python, [download the self-contained article](https://github.com/oieduardorabelo/debugging-rag-with-umap/raw/refs/heads/main/docs/article/interactive.html) and open it in your browser. Start with **q28** and switch between **Multi-query** and **Reranked**.
 
+For a quick visual walkthrough, jump to [Explore the report in 2D](rag_comparison.ipynb#Explore-the-report-in-2D). Three saved plots show what changed for q28 and q39 without running the notebook.
+
 ## A short reading path
 
 1. See how three sentences turn into points on a map.
