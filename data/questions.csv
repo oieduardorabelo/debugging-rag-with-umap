@@ -1,0 +1,31 @@
+id,type,question,paragraph_id,answer_span,start,end
+q01,direct,How many users does GitHub Copilot have?,37,50 million users,48,64
+q02,direct,"How many registered holders of record were there on July 23, 2026?",100,"74,199",106,112
+q03,direct,How many shares did Microsoft repurchase in fiscal 2026?,463,36 million shares,50,67
+q04,direct,What was Microsoft Cloud revenue in fiscal 2026?,888,$214.4 billion,166,180
+q05,paraphrase,How many full-time employees worked outside the US at the end of June 2026?,250,"102,000 internationally",108,131
+q06,paraphrase,How many new data centers joined the Azure network this year?,51,88 new datacenters,57,75
+q07,paraphrase,What share of customer conversations did Air India’s agent handle successfully?,26,97 percent,96,106
+q08,paraphrase,How much of the company’s yearly electricity use was matched by renewables?,77,100 percent,129,140
+q09,indirect,How much time did the beverage company’s delivery planners save each day?,28,up to 90 minutes,73,89
+q10,indirect,How much sooner could the dairy cooperative bring products to market?,24,roughly 10 days,169,184
+q11,indirect,How accurately could the divers’ tool interpret underwater scans when looking for lost fishing gear?,25,94 percent,135,145
+q12,indirect,How many visits is the clinical documentation assistant on track to record this calendar year?,39,more than 100 million patient encounters,65,105
+q13,direct,How much data does Work IQ span?,47,more than 17 exabytes,114,135
+q14,direct,What was phishing-resistant multifactor authentication coverage?,71,99.97 percent,289,302
+q15,direct,How many shares were reserved for future issuance through the ESPP?,855,57 million shares,21,38
+q16,direct,What was the total purchase price of Activision Blizzard?,714,$75.4 billion,133,146
+q17,direct,Which security system uses agents to simulate attacks and implement fixes?,38,Project Perception,27,45
+q18,direct,Which database did Beca make more accessible?,27,National Geotechnical Database,97,127
+q19,paraphrase,How long has the professional network sustained double-digit growth in membership?,61,five consecutive years,105,127
+q20,paraphrase,How many people play on the company’s gaming platform annually?,62,Over 1 billion,88,102
+q21,paraphrase,When did the 2021 buyback plan finish?,820,April 2025,214,224
+q22,paraphrase,How long can existing property and equipment rental agreements still run before extensions?,796,20 years,194,202
+q23,paraphrase,How quickly are customers usually expected to settle bills?,584,30 to 60 days,117,130
+q24,paraphrase,What fraction of market price do staff pay when buying company stock through payroll?,851,90%,129,132
+q25,indirect,What happened to hardship levels in the Washington town hosting the computing facilities?,80,poverty rate was cut in half,77,105
+q26,indirect,Which initiative helps scientists study nature in hard-to-reach places?,76,Project SPARROW,150,165
+q27,indirect,"If a sale counts as earned before the bill goes out, what does the seller put on its books?",581,a receivable,94,106
+q28,indirect,How is the cost of physical assets spread across accounting periods?,627,straight-line method,97,117
+q29,indirect,How many choices do developers have in the hosted AI catalog across providers?,43,"more than 11,000",66,82
+q30,indirect,Where does the company get the equity it delivers when worker grants become due?,835,issue new shares,184,200

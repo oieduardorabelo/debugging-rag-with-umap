@@ -1,0 +1,7 @@
+method,median ms,p90 ms,new query prompts,pairs rescored
+Semantic,8.0,9.2,0,0
+Draft,8.52,9.75,1,0
+Multi-query,11.52,14.21,1,0
+Reranked,47.29,61.04,1,20
+Context + BM25,8.11,9.72,0,0
+Late,7.54,10.62,0,0

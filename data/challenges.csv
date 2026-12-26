@@ -1,0 +1,13 @@
+id,type,question,requires,expected
+q31,acronym,How widely was phishing-resistant MFA deployed?,q14,99.97 percent
+q32,acronym,What fraction of FMV does a worker pay under the ESPP?,q24,90 percent
+q33,ambiguous,How much capacity is set aside for future purchases under the employee plan in units of stock?,q15,57 million shares
+q34,ambiguous,Which project uses agents for defense by rehearsing attacks rather than monitoring wildlife?,q17,Project Perception
+q35,synonym,What accounting convention distributes the price of equipment evenly through its working life?,q28,straight-line method
+q36,synonym,When did management wrap up the older of the two capital return authorizations approved in 2021 and 2024?,q21,April 2025
+q37,multi,What were the time savings for beverage route planning and the reduction in time to market for dairy products?,q09 q10,Up to 90 minutes daily and roughly 10 days
+q38,multi,Name the tool that simulates threats and the project that studies distant ecosystems.,q17 q26,Project Perception and Project SPARROW
+q39,comparison,How many more shares were reserved for the employee purchase plan than bought back during FY26?,q15 q03,57 million minus 36 million equals 21 million
+q40,comparison,How many percentage points apart were Air India’s agent success rate and the sonar accuracy for locating lost fishing nets?,q07 q11,97 minus 94 equals 3 percentage points
+q41,unanswered,How much did Air India pay per resolved customer conversation in rupees?,,No reported unit price
+q42,unanswered,What was the median salary in dollars of the engineers who built GitHub Copilot?,,No reported team salary

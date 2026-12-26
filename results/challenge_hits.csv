@@ -1,0 +1,9 @@
+,q31,q32,q33,q34,q35,q36,q37,q38,q39,q40
+Semantic,True,True,True,True,True,True,True,True,False,True
+Draft,True,True,True,True,False,True,True,True,False,True
+Multi-query,True,True,True,True,True,True,False,True,False,True
+Reranked,True,True,True,True,True,False,True,True,False,True
+Context + BM25,True,True,False,True,True,False,True,True,False,True
+Late,True,True,True,True,True,True,True,True,False,True
+Raw + BM25,True,True,True,True,True,True,True,True,True,True
+Context only,True,True,True,True,True,True,True,True,True,True

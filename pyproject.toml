@@ -1,0 +1,23 @@
+[project]
+name = "debugging-rag-with-umap"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "ipykernel",
+    "ipywidgets>=8.1.9",
+    "jupyterlab",
+    "langchain-chroma",
+    "langchain-core",
+    "langchain-huggingface",
+    "langchain-text-splitters",
+    "numpy",
+    "pandas",
+    "plotly",
+    "python-docx",
+    "rank-bm25",
+    "scikit-learn>=1.10.0",
+    "sentence-transformers",
+    "torch",
+    "transformers",
+    "umap-learn>=0.6.1",
+]

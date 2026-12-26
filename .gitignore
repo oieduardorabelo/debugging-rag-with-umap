@@ -1,0 +1,10 @@
+.venv/
+.rag/
+__pycache__/
+.ipynb_checkpoints/
+.ruff_cache/
+results/*.html
+
+.DS_Store
+.env
+.env.*
