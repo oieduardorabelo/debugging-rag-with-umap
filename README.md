@@ -4,7 +4,7 @@ A reader asks how a company spreads equipment costs across years. The report cal
 
 Follow that paragraph through six retrieval techniques. Use UMAP to see which passages reach the model, then check the full rankings to find where the evidence disappeared.
 
-[Read the illustrated article](docs/article/) · [Explore the notebook](rag_comparison.ipynb) · [See the scores](results/metrics.csv)
+[Read the illustrated article](docs/article/) · [Explore the notebook](rag_comparison.ipynb) · [How to read the metrics](#how-to-read-the-metrics) · [See the scores](results/metrics.csv)
 
 To try the interactive map without running Python, [download the self-contained article](https://github.com/oieduardorabelo/debugging-rag-with-umap/raw/refs/heads/main/docs/article/interactive.html) and open it in your browser. Start with **q28** and switch between **Multi-query** and **Reranked**.
 
@@ -18,6 +18,26 @@ For a quick visual walkthrough, jump to [Explore the report in 2D](rag_compariso
 4. Read **q41**. A passage can be close to the question and still leave it unanswered.
 
 The notebook includes saved outputs. The three experiments show plain tables or text by default. Change their function arguments and rerun the cells to try other values. For live sliders in a widget-compatible Jupyter session, set `show_sliders = True` in the optional cell. Before sharing, switch it back to `False` and clear that cell’s output. The two standalone Plotly charts are generated as `results/umap.html` and `results/explore.html`.
+
+## How to read the metrics
+
+Start with **Hit@5** to see whether the model received any useful evidence. Use **MRR@20** to tell apart methods with the same hit rate. For questions that need several facts, check **complete evidence**.
+
+| Metric | What it measures | How to read it | Better |
+|---|---|---|---|
+| [Cosine distance](results/rankings.csv) | How closely the question and passage embeddings align | Zero means the vectors point in the same direction. A close match can still miss the answer. | Lower means more similar |
+| [Evidence rank](results/rankings.csv) | Position of the first accepted passage | For q28, reranking moved the passage from 2nd to 16th, outside the top five. | Lower |
+| [Hits and Hit@5](results/metrics.csv) | Count and share of questions with at least one accepted passage in the top five | Reranking scored 27 hits out of 30, or 90%. | Higher |
+| [MRR@20](results/metrics.csv) | Mean reciprocal rank of the first accepted passage | Rank 1 earns 1, rank 2 earns 0.5, and a miss in the top 20 earns 0. Average across questions. | Higher |
+| [Complete evidence](results/challenge_hits.csv) | Questions with every required fact in the top five | Semantic search found all facts for 9 of 10 answerable challenges. For q39, the second fact ranked sixth. | Higher |
+| [Wins / ties / losses](results/metrics.csv) | Changes in evidence rank compared with semantic search | Multi-query improved 1 question, tied on 25 and lost ground on 4. | More wins, fewer losses |
+| [Median latency](results/latency.csv) | Typical search time | Half of semantic searches took 8 ms or less. | Lower |
+| [P90 latency](results/latency.csv) | Search time at the 90th percentile | About 90% of semantic searches finished within 9.2 ms. | Lower |
+| [Index build time](results/build.csv) | Time to prepare and store the passages and read back their vectors | The original index took 9.5 seconds. With generated labels it took 95.4 seconds. | Lower |
+
+Search times cover 30 requests per method after warm-up on one Mac. They exclude model loading and use cached drafts and rewrites. Each index was built once. See the [experiment design](docs/plan.md) for details.
+
+**Where UMAP helps.** Use the map to spot which passages enter or leave the top five. Check their ranks and read the text to confirm what changed. Distance on the 2D map can be misleading.
 
 ## Run locally
 
