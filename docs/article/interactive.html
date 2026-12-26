@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Debugging RAG with UMAP</title><style>
-body{max-width:760px;margin:4em auto;padding:0 5%;color:#142f40;font:19px/1.65 Georgia,serif}h1,h2,table{font-family:Arial,sans-serif;line-height:1.2}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.03em}h2{margin-top:2em;color:#006c61}a{color:#006c61}blockquote{margin:2em 0;border-left:4px solid #008777;padding:1px 1em;background:#edf7f5;font-style:italic}table{width:100%;font-size:16px;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ccd5da}th{background:#122d41;color:white;text-align:left}section{overflow:auto}section>div{min-width:730px}li{margin:1em 0}pre{overflow:auto;background:#eff4f8;padding:16px;font-size:15px}body>p>svg{width:100%}</style><body><h1>Debugging RAG with UMAP: Why the Right Passage Fell from 2nd to 16th</h1>
+body{max-width:760px;margin:4em auto;padding:0 5%;color:#142f40;font:19px/1.65 Georgia,serif}h1,h2,table{font-family:Arial,sans-serif;line-height:1.2}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.03em}h2{margin-top:2em;color:#006c61}a{color:#006c61}blockquote{margin:2em 0;border-left:4px solid #008777;padding:1px 1em;background:#edf7f5;font-style:italic}table{width:100%;font-size:16px;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ccd5da}th{background:#122d41;color:white;text-align:left}section{overflow:auto}section>div{min-width:730px}li{margin:1em 0}pre{overflow:auto;background:#eff4f8;padding:16px;font-size:15px}body>p>svg{width:100%}section{scroll-margin-top:12px} @media(max-width:600px){body{margin:1.5em auto}table{font-size:14px;overflow-wrap:anywhere}td,th{padding:6px}section:before{display:block;content:"Swipe sideways to explore the full map.";font-size:15px;color:#006c61}}</style><body><h1>Debugging RAG with UMAP: Why the Right Passage Fell from 2nd to 16th</h1>
+<nav><a href="#map">Jump to the interactive map</a> · <a href="https://github.com/oieduardorabelo/debugging-rag-with-umap">View on GitHub</a></nav>
 <p>We asked a simple question about Microsoft’s 2026 annual report.</p>
 <blockquote>
 <p>How is the cost of physical assets spread across accounting periods?</p>
@@ -63,7 +64,7 @@ body{max-width:760px;margin:4em auto;padding:0 5%;color:#142f40;font:19px/1.65 G
 <p>UMAP stands for <em>Uniform Manifold Approximation and Projection</em>. It turns each embedding into a point on a two-dimensional map, trying to keep similar passages near each other.</p>
 <p>We fit UMAP once on the 607 original passages. We then projected the question onto that same map. Each search method gets to highlight its five picks. Keeping the map fixed lets us compare them.</p>
 <p>The blue dots show the top five. The green ring marks the evidence. The orange marker shows the question.</p>
-<p><section>
+<p><section id="map" aria-label="Interactive UMAP plot">
     <div style="height:720px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
         <script>/**
 * plotly.js v4.1.1

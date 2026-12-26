@@ -6,7 +6,7 @@ A reader asks how a company spreads the cost of equipment over several years. Th
 
 We tested six search methods on one annual report. **Semantic search found evidence in the top five for all 30 baseline questions.** Other methods helped with some questions but scored lower overall. We measured retrieval only.
 
-[Read the article](docs/article/) · [Open the notebook](rag_comparison.ipynb) · [See the scores](results/metrics.csv)
+[Read the interactive article](https://oieduardorabelo.github.io/debugging-rag-with-umap/) · [Try the map](https://oieduardorabelo.github.io/debugging-rag-with-umap/#map) · [Open the notebook](rag_comparison.ipynb) · [See the scores](results/metrics.csv)
 
 ## See what changed
 
