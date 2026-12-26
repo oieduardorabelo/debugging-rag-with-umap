@@ -27,6 +27,14 @@ We’ll follow one paragraph through six ways to search. We’ll use UMAP to see
 
 Then we’ll compare results across 30 questions, test a question that needs two passages and build a debugging view in Python.
 
+## How we split the report into 607 chunks
+
+A **chunk** is one passage the search engine can return. We started with one paragraph per chunk. After skipping tables, headings and paragraphs with fewer than five words, we had 605 paragraphs.
+
+We used LangChain’s `RecursiveCharacterTextSplitter` to split long paragraphs. We set a limit of **256 tokens** per chunk, counted with the ModernBERT tokenizer. A token can be a word or part of one. We used **zero overlap**, so consecutive chunks never repeat text from the split.
+
+Only two paragraphs needed splitting. Each became two chunks, giving us **603 + 4 = 607 chunks**. All six methods used the same boundaries. Even late chunking kept the same passages while letting the model read nearby text.
+
 ## 1. Semantic search
 
 When readers lack the technical term, semantic search can still find the concept. It put the depreciation paragraph **fourth**, inside our five-passage limit.
@@ -35,7 +43,7 @@ A good first test is to search with the reader’s exact words. That gives us a 
 
 ![The question goes to search, which ranks 607 passages and sends the top five to the reader.](svg/search.svg)
 
-We split the report’s prose into 607 passages, often called chunks. We skipped tables and split long paragraphs at 256 tokens. Then we used ModernBERT to turn each passage into a list of numbers called an *embedding*. We did the same for the question.
+We used ModernBERT to turn each passage into a list of numbers called an *embedding*. We did the same for the question.
 
 Semantic search compares the question’s embedding with every passage embedding and ranks them by similarity. For our question, the first result discusses how long a company has to value assets after an acquisition. It mentions assets and time periods. You can see the connection, but it answers a different question.
 
